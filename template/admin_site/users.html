@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}User Management{% endblock %}
+{% block page_header %}
+<div class="container-fluid"><div class="page-title"><div class="row"><div class="col-12"><h4>User Management</h4></div></div></div></div>
+{% endblock %}
+{% block content %}
+<div class="container-fluid">
+  <div class="row mb-3">
+    <div class="col-12">
+      <div class="card"><div class="card-body d-flex gap-2 flex-wrap">
+        <a href="{% url 'tracker:customers' %}" class="btn btn-outline-primary">Manage Customers</a>
+        <a href="{% url 'tracker:orders' %}" class="btn btn-outline-primary">Manage Orders</a>
+        <a href="{% url 'tracker:admin_site_dashboard' %}" class="btn btn-outline-secondary">Admin Overview</a>
+        <a href="{% url 'tracker:admin_inventory' %}" class="btn btn-outline-secondary">Inventory</a>
+      </div></div>
+    </div>
+  </div>
+  <div class="card"><div class="card-body">
+    <div class="table-responsive">
+      <table class="table">
+        <thead><tr><th>Username</th><th>Email</th><th>Role</th><th>Joined</th></tr></thead>
+        <tbody>
+          {% for u in users %}
+          <tr>
+            <td>{{ u.username }}</td>
+            <td>{{ u.email }}</td>
+            <td>{% if u.is_staff %}Admin{% else %}Manager{% endif %}</td>
+            <td>{{ u.date_joined|date:'Y-m-d' }}</td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="4" class="text-center">No users</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div></div>
+</div>
+{% endblock %}

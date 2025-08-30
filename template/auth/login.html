@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Sign In{% endblock %}
+{% block page_header %}
+<div class="container-fluid"><div class="page-title"><div class="row"><div class="col-12"><h4>Sign In</h4></div></div></div></div>
+{% endblock %}
+{% block content %}
+<div class="container-fluid">
+  <div class="row justify-content-center">
+    <div class="col-md-6 col-lg-4">
+      <div class="card">
+        <div class="card-body">
+          {% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+          <form method="post">{% csrf_token %}
+            <div class="mb-3">
+              <label class="form-label">Username</label>
+              <input name="username" type="text" class="form-control" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Password</label>
+              <input name="password" type="password" class="form-control" required>
+            </div>
+            <button class="btn btn-primary w-100" type="submit">Login</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

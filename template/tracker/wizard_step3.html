@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Register - Step 3{% endblock %}
+{% block page_header %}
+<div class="container-fluid"><div class="page-title"><div class="row"><div class="col-12"><h4>Registration - Service Details</h4></div></div></div></div>
+{% endblock %}
+{% block content %}
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-lg-8">
+      <div class="card"><div class="card-body">
+        <form method="post" id="wizard-step3-form" class="row g-3">{% csrf_token %}
+          <h6 class="mb-3">Select Service Category</h6>
+          {{ category_form.as_p }}
+
+          {% if category_form.initial.category == 'tire_sales' or category_form.data.category == 'tire_sales' %}
+            <hr/>
+            <h6 class="mb-3">Tire Sales Details</h6>
+            {{ tire_form.as_p }}
+          {% elif category_form.initial.category == 'car_service' or category_form.data.category == 'car_service' %}
+            <hr/>
+            <h6 class="mb-3">Car Service Details</h6>
+            {{ car_form.as_p }}
+          {% endif %}
+
+          <div class="d-flex justify-content-between">
+            <a class="btn btn-outline-secondary" href="?step=2">Back</a>
+            <button class="btn btn-primary" type="submit">Next</button>
+          </div>
+        </form>
+      </div></div>
+    </div>
+    <div class="col-lg-4">
+      <div class="card"><div class="card-body"><div class="progress"><div class="progress-bar" role="progressbar" style="width:75%">Step 3/4</div></div></div></div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script src="{% static 'js/tracker/multistep.js' %}"></script>
+<script>window.TRACKER_WIZ_STEP=3;</script>
+{% endblock %}

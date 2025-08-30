@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Order {{ order.order_number }}{% endblock %}
+{% block page_header %}
+<div class="container-fluid"><div class="page-title"><div class="row"><div class="col-12"><h4>Order {{ order.order_number }}</h4></div></div></div></div>
+{% endblock %}
+{% block content %}
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-lg-8">
+      <div class="card"><div class="card-body">
+        <h6 class="mb-3">Customer</h6>
+        <p class="mb-1 f-w-600">{{ order.customer.full_name }}</p>
+        <p class="text-muted">{{ order.customer.phone }}{% if order.customer.email %} · {{ order.customer.email }}{% endif %}</p>
+        <hr/>
+        <h6 class="mb-3">Order Info</h6>
+        <ul class="list-unstyled">
+          <li><strong>Type:</strong> {{ order.get_order_type_display }}</li>
+          <li><strong>Status:</strong> {{ order.get_status_display }}</li>
+          <li><strong>Priority:</strong> {{ order.get_priority_display }}</li>
+          <li><strong>Arrival:</strong> {{ order.arrival_time|date:'Y-m-d H:i' }}</li>
+          {% if order.leave_time %}<li><strong>Leave:</strong> {{ order.leave_time|date:'Y-m-d H:i' }} ({{ order.duration_minutes }} min)</li>{% endif %}
+          {% if order.description %}<li><strong>Description:</strong> {{ order.description }}</li>{% endif %}
+        </ul>
+        {% if order.order_type == 'sales' %}
+          <h6 class="mb-2">Tire Sales</h6>
+          <p>{{ order.tire_item_name }} · {{ order.tire_brand }} · Qty {{ order.tire_quantity }} · {{ order.tire_type }}</p>
+        {% else %}
+          {% if order.vehicle %}
+            <h6 class="mb-2">Vehicle</h6>
+            <p>{{ order.vehicle.plate_number }} · {{ order.vehicle.make }} {{ order.vehicle.model }} · {{ order.vehicle.get_vehicle_type_display }}</p>
+          {% endif %}
+          {% if order.service_types.all %}
+            <h6 class="mb-2">Services</h6>
+            <ul class="mb-0">
+              {% for s in order.service_types.all %}<li>{{ s.name }}</li>{% endfor %}
+            </ul>
+          {% endif %}
+        {% endif %}
+      </div></div>
+    </div>
+    <div class="col-lg-4">
+      <div class="card"><div class="card-body">
+        <h6 class="mb-3">Update Status</h6>
+        <form method="post" action="{% url 'tracker:order_update_status' order.id %}">{% csrf_token %}
+          {{ status_form.as_p }}
+          <button class="btn btn-primary w-100" type="submit">Save</button>
+        </form>
+      </div></div>
+    </div>
+  </div>
+</div>
+{% endblock %}

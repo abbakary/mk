@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Register - Step 2{% endblock %}
+{% block page_header %}
+<div class="container-fluid"><div class="page-title"><div class="row"><div class="col-12"><h4>Registration - Service Intent</h4></div></div></div></div>
+{% endblock %}
+{% block content %}
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-lg-8">
+      <div class="card"><div class="card-body">
+        <form method="post" id="wizard-step2-form" class="row g-3">{% csrf_token %}
+          {{ form.as_p }}
+          <div class="d-flex justify-content-between">
+            <a class="btn btn-outline-secondary" href="?step=1">Back</a>
+            <button class="btn btn-primary" type="submit">Next</button>
+          </div>
+        </form>
+      </div></div>
+    </div>
+    <div class="col-lg-4">
+      <div class="card"><div class="card-body"><div class="progress"><div class="progress-bar" role="progressbar" style="width:50%">Step 2/4</div></div></div></div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script src="{% static 'js/tracker/multistep.js' %}"></script>
+<script>window.TRACKER_WIZ_STEP=2;</script>
+{% endblock %}

@@ -1,0 +1,127 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Tracking Dashboard{% endblock %}
+{% block page_header %}
+<div class="container-fluid">
+  <div class="page-title">
+    <div class="row">
+      <div class="col-6"><h4>Tracking Dashboard</h4></div>
+      <div class="col-6">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="/"><svg class="stroke-icon"><use href="{% static 'svg/icon-sprite.svg' %}#stroke-home"></use></svg></a></li>
+          <li class="breadcrumb-item">Dashboard</li>
+          <li class="breadcrumb-item active">Main</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block content %}
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-xl-8 box-col-8">
+      <div class="card">
+        <div class="card-header sales-chart card-no-border pb-0">
+          <h4>Orders Overview</h4>
+          <div class="sales-chart-dropdown">
+            <ul class="balance-data">
+              <li><span class="circle bg-primary"></span><span class="f-light ms-1">Orders</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="card-body p-2 pt-0">
+          <div class="sales-wrapper"><div id="saleschart"></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="col-xl-4 col-md-6 box-col-4">
+      <div class="row">
+        <div class="col-xl-12">
+          <div class="card">
+            <div class="card-body">
+              <div class="total-revenue mb-2"><span>Active Orders</span></div>
+              <h3 class="f-w-600" id="kpi-active-orders">{{ stats.orders_active }}</h3>
+              <div class="total-chart"><div class="data-grow d-flex gap-2"><i class="font-primary" data-feather="activity"></i><span class="f-w-500">Currently in office</span></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-12">
+          <div class="card">
+            <div class="card-body">
+              <div class="total-revenue mb-2"><span>Completed Today</span></div>
+              <h3 class="f-w-600" id="kpi-completed-today">{{ stats.orders_completed_today }}</h3>
+              <div class="total-chart"><div class="data-grow d-flex gap-2"><i class="font-secondary" data-feather="check-circle"></i><span class="f-w-500">Departed customers</span></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-12">
+          <div class="card">
+            <div class="card-body">
+              <div class="total-revenue mb-2"><span>Total Customers</span></div>
+              <h3 class="f-w-600" id="kpi-customers">{{ stats.customers_total }}</h3>
+              <div class="total-chart"><div class="data-grow d-flex gap-2"><i class="font-secondary" data-feather="users"></i><span class="f-w-500">All-time</span></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-xxl-6 col-md-12 box-col-12">
+      <div class="card height-equal">
+        <div class="card-header total-revenue card-no-border">
+          <h4>Latest Orders</h4>
+        </div>
+        <div class="card-body pt-0">
+          <div class="table-order table-responsive custom-scrollbar">
+            <table class="latest-orders w-100">
+              <thead>
+                <tr>
+                  <th>Order #</th>
+                  <th>Customer</th>
+                  <th>Type</th>
+                  <th>Status</th>
+                  <th>Arrival</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for o in recent_orders %}
+                <tr>
+                  <td><div class="product-sub"><a class="f-14 f-w-500" href="{% url 'tracker:order_detail' o.id %}">{{ o.order_number }}</a></div></td>
+                  <td><div class="product-sub"><span class="f-14 f-w-500">{{ o.customer.full_name }}</span><span class="f-light f-12 d-block">{{ o.customer.phone }}</span></div></td>
+                  <td><div class="product-sub"><span class="f-14 f-w-500">{{ o.get_order_type_display }}</span></div></td>
+                  <td><div class="badge-light-primary product-sub badge rounded-pill"><span>{{ o.get_status_display }}</span></div></td>
+                  <td><div class="product-sub"><span class="f-14 f-w-500">{{ o.arrival_time|date:'Y-m-d H:i' }}</span></div></td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="5" class="text-center p-3">No orders yet.</td></tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-xxl-6 box-col-12">
+      <div class="card">
+        <div class="card-header total-revenue card-no-border"><h4>Status Breakdown</h4></div>
+        <div class="card-body pt-0">
+          <div id="revenueproduct"></div>
+          <div class="sales-chart-dropdown">
+            <ul class="balance-data flex-wrap flex">
+              <li><span class="circle bg-primary"></span><span class="f-light ms-1">Pending</span></li>
+              <li><span class="circle bg-warning"></span><span class="f-light ms-1">In Progress</span></li>
+              <li><span class="circle bg-secondary"></span><span class="f-light ms-1">Completed</span></li>
+              <li><span class="circle bg-light"></span><span class="f-light ms-1">Others</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script src="{% static 'js/tracker/dashboard_adapter.js' %}"></script>
+{% endblock %}

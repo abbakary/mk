@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Inventory Management{% endblock %}
+{% block page_header %}
+<div class="container-fluid"><div class="page-title"><div class="row"><div class="col-12"><h4>Inventory Management</h4></div></div></div></div>
+{% endblock %}
+{% block content %}
+<div class="container-fluid">
+  <div class="row mb-3">
+    <div class="col-12">
+      <div class="card"><div class="card-body d-flex gap-2 flex-wrap">
+        <a href="{% url 'tracker:customers' %}" class="btn btn-outline-primary">Manage Customers</a>
+        <a href="{% url 'tracker:orders' %}" class="btn btn-outline-primary">Manage Orders</a>
+        <a href="{% url 'tracker:admin_site_dashboard' %}" class="btn btn-outline-secondary">Admin Overview</a>
+        <a href="{% url 'tracker:admin_users' %}" class="btn btn-outline-secondary">Users</a>
+      </div></div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-lg-4">
+      <div class="card"><div class="card-body">
+        <h6 class="mb-3">Add Item</h6>
+        <form method="post">{% csrf_token %}
+          {{ form.as_p }}
+          <button class="btn btn-primary" type="submit">Save</button>
+        </form>
+      </div></div>
+    </div>
+    <div class="col-lg-8">
+      <div class="card"><div class="card-body">
+        <div class="table-responsive">
+          <table class="table">
+            <thead><tr><th>Name</th><th>SKU</th><th>Qty</th><th>Unit Price</th></tr></thead>
+            <tbody>
+              {% for it in items %}
+                <tr><td>{{ it.name }}</td><td>{{ it.sku }}</td><td>{{ it.quantity }}</td><td>{{ it.unit_price }}</td></tr>
+              {% empty %}
+                <tr><td colspan="4" class="text-center">No items.</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div></div>
+    </div>
+  </div>
+</div>
+{% endblock %}

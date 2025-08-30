@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Search{% endblock %}
+{% block page_header %}
+<div class="container-fluid"><div class="page-title"><div class="row"><div class="col-12"><h4>Search</h4></div></div></div></div>
+{% endblock %}
+{% block content %}
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-lg-12">
+      <div class="card"><div class="card-body">
+        <form method="get" class="mb-3">{{ form.q }} <button class="btn btn-primary btn-sm" type="submit">Search</button></form>
+        <div class="row">
+          <div class="col-lg-6">
+            <h6>Customers</h6>
+            <ul class="list-group">
+              {% for c in customers %}
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                  <span>{{ c.full_name }} · {{ c.phone }}</span>
+                  <span class="badge bg-primary rounded-pill">{{ c.orders.count }} orders</span>
+                </li>
+              {% empty %}
+                <li class="list-group-item">No customers</li>
+              {% endfor %}
+            </ul>
+          </div>
+          <div class="col-lg-6">
+            <h6>Orders</h6>
+            <ul class="list-group">
+              {% for o in orders %}
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                  <a href="{% url 'tracker:order_detail' o.id %}">{{ o.order_number }}</a>
+                  <span class="badge bg-secondary">{{ o.get_status_display }}</span>
+                </li>
+              {% empty %}
+                <li class="list-group-item">No orders</li>
+              {% endfor %}
+            </ul>
+          </div>
+        </div>
+      </div></div>
+    </div>
+  </div>
+</div>
+{% endblock %}

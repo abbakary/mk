@@ -1,0 +1,165 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="POS Track System">
+    <meta name="keywords" content="dashboard, tracking, orders, customers">
+    <meta name="author" content="POS Track">
+    <link rel="icon" href="{% static 'images/favicon.png' %}" type="image/x-icon">
+    <link rel="shortcut icon" href="{% static 'images/favicon.png' %}" type="image/x-icon">
+    <title>{% block title %}POS Track System{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="{% static 'css/font-awesome.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'css/vendors/icofont.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'css/vendors/themify.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'css/vendors/flag-icon.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'css/vendors/feather-icon.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'css/vendors/slick.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'css/vendors/slick-theme.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'css/vendors/scrollbar.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'css/vendors/animate.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'css/vendors/bootstrap.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'css/style.css' %}">
+    <link id="color" rel="stylesheet" href="{% static 'css/color-1.css' %}" media="screen">
+    <link rel="stylesheet" type="text/css" href="{% static 'css/responsive.css' %}">
+    {% block extra_css %}{% endblock %}
+  </head>
+  <body>
+    <div class="loader-wrapper">
+      <div class="loader"><div class="loader4"></div></div>
+    </div>
+    <div class="tap-top"><i data-feather="chevrons-up"></i></div>
+    <div class="page-wrapper compact-wrapper" id="pageWrapper">
+      <div class="page-header">
+        <div class="header-wrapper row m-0">
+          <div class="header-logo-wrapper col-auto p-0">
+            <div class="logo-wrapper"><a href="/"><img class="img-fluid for-light" src="{% static 'images/logo/logo_dark.png' %}" alt="logo-light"><img class="img-fluid for-dark" src="{% static 'images/logo/logo.png' %}" alt="logo-dark"></a></div>
+            <div class="toggle-sidebar"><i class="status_toggle middle sidebar-toggle" data-feather="align-center"></i></div>
+          </div>
+          <div class="left-header col-xxl-5 col-xl-6 col-lg-5 col-md-4 col-sm-3 p-0">
+            <div><a class="toggle-sidebar" href="#"><i class="iconly-Category icli"></i></a>
+              <div class="d-flex align-items-center gap-2 ">
+                <h4 class="f-w-600">Welcome</h4><img class="mt-0" src="{% static 'images/hand.gif' %}" alt="hand-gif">
+              </div>
+            </div>
+            <div class="welcome-content d-xl-block d-none"><span class="text-truncate col-12">Office tracking dashboard</span></div>
+          </div>
+          <div class="nav-right col-xxl-7 col-xl-6 col-md-7 col-8 pull-right right-header p-0 ms-auto">
+            <ul class="nav-menus">
+              <li class="d-md-block d-none">
+                <div class="form search-form mb-0">
+                  <form action="{% url 'tracker:search' %}" method="get" class="input-group"><span class="input-icon">
+                      <svg><use href="{% static 'svg/icon-sprite.svg' %}#search-header"></use></svg>
+                      <input class="w-100" type="search" name="q" placeholder="Search by phone, name or order#"></span></form>
+                </div>
+              </li>
+              <li class="mode"><i class="moon" data-feather="moon"></i></li>
+              <li class="profile-nav">
+                <div class="media profile-media"><img class="b-r-10" src="{% static 'images/dashboard/profile.png' %}" alt="">
+                  <div class="media-body d-xxl-block d-none box-col-none">
+                    <div class="d-flex align-items-center gap-2"><span>Manager</span></div>
+                    <p class="mb-0 font-roboto">Admin</p>
+                  </div>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="page-body-wrapper">
+        <div class="sidebar-wrapper" data-layout="stroke-svg">
+          <div class="logo-wrapper"><a href="/"><img class="img-fluid" src="{% static 'images/logo/logo.png' %}" alt=""></a>
+            <div class="back-btn"><i class="fa fa-angle-left"></i></div>
+            <div class="toggle-sidebar"><i class="status_toggle middle sidebar-toggle" data-feather="grid"></i></div>
+          </div>
+          <div class="logo-icon-wrapper"><a href="/"><img class="img-fluid" src="{% static 'images/logo/logo-icon.png' %}" alt=""></a></div>
+          <nav class="sidebar-main">
+            <div class="left-arrow" id="left-arrow"><i data-feather="arrow-left"></i></div>
+            <div id="sidebar-menu">
+              <ul class="sidebar-links" id="simple-bar">
+                <li class="sidebar-main-title"><div><h6>General</h6></div></li>
+                <li class="sidebar-list"><a class="sidebar-link sidebar-title" href="{% url 'tracker:dashboard' %}">
+                    <svg class="stroke-icon"><use href="{% static 'svg/icon-sprite.svg' %}#stroke-home"></use></svg>
+                    <svg class="fill-icon"><use href="{% static 'svg/icon-sprite.svg' %}#fill-home"></use></svg><span>Dashboard</span></a>
+                </li>
+                <li class="sidebar-list"><a class="sidebar-link sidebar-title" href="#">
+                    <svg class="stroke-icon"><use href="{% static 'svg/icon-sprite.svg' %}#stroke-learning"></use></svg>
+                    <svg class="fill-icon"><use href="{% static 'svg/icon-sprite.svg' %}#fill-learning"></use></svg><span>Customer Management</span></a>
+                  <ul class="sidebar-submenu">
+                    <li><a href="{% url 'tracker:customer_new' %}">Create Customer</a></li>
+                    <li><a href="{% url 'tracker:customers' %}">Manage Customers</a></li>
+                  </ul>
+                </li>
+                <li class="sidebar-list"><a class="sidebar-link sidebar-title" href="#">
+                    <svg class="stroke-icon"><use href="{% static 'svg/icon-sprite.svg' %}#stroke-maps"></use></svg>
+                    <svg class="fill-icon"><use href="{% static 'svg/icon-sprite.svg' %}#fill-maps"></use></svg><span>Order Management</span></a>
+                  <ul class="sidebar-submenu">
+                    <li><a href="{% url 'tracker:order_new' %}">Create Order</a></li>
+                    <li><a href="{% url 'tracker:orders' %}">Manage Orders</a></li>
+                  </ul>
+                </li>
+                <li class="sidebar-list"><a class="sidebar-link sidebar-title link-nav" href="{% url 'tracker:dashboard' %}">
+                    <svg class="stroke-icon"><use href="{% static 'svg/icon-sprite.svg' %}#stroke-knowledgebase"></use></svg>
+                    <svg class="fill-icon"><use href="{% static 'svg/icon-sprite.svg' %}#fill-knowledgebase"></use></svg><span>Analytics</span></a>
+                </li>
+                {% if request.user.is_staff %}
+                <li class="sidebar-main-title"><div><h6>Admin</h6></div></li>
+                <li class="sidebar-list"><a class="sidebar-link sidebar-title" href="#">
+                    <svg class="stroke-icon"><use href="{% static 'svg/icon-sprite.svg' %}#stroke-editors"></use></svg>
+                    <svg class="fill-icon"><use href="{% static 'svg/icon-sprite.svg' %}#fill-editors"></use></svg><span>Site Admin</span></a>
+                  <ul class="sidebar-submenu">
+                    <li><a href="{% url 'tracker:admin_site_dashboard' %}">Overview</a></li>
+                    <li><a href="{% url 'tracker:admin_inventory' %}">Inventory</a></li>
+                    <li><a href="{% url 'tracker:admin_users' %}">Users</a></li>
+                  </ul>
+                </li>
+                {% endif %}
+              </ul>
+              <div class="right-arrow" id="right-arrow"><i data-feather="arrow-right"></i></div>
+            </div>
+          </nav>
+        </div>
+        <div class="page-body">
+          {% block page_header %}{% endblock %}
+          {% block content %}{% endblock %}
+        </div>
+        <footer class="footer">
+          <div class="container-fluid">
+            <div class="row">
+              <div class="col-md-12 footer-copyright text-center">
+                <p class="mb-0">Copyright 2024 © POS Track</p>
+              </div>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </div>
+    <script src="{% static 'js/jquery.min.js' %}"></script>
+    <script src="{% static 'js/bootstrap/bootstrap.bundle.min.js' %}"></script>
+    <script src="{% static 'js/icons/feather-icon/feather.min.js' %}"></script>
+    <script src="{% static 'js/icons/feather-icon/feather-icon.js' %}"></script>
+    <script src="{% static 'js/scrollbar/simplebar.js' %}"></script>
+    <script src="{% static 'js/scrollbar/custom.js' %}"></script>
+    <script src="{% static 'js/config.js' %}"></script>
+    <script src="{% static 'js/sidebar-menu.js' %}"></script>
+    <script src="{% static 'js/sidebar-pin.js' %}"></script>
+    <script src="{% static 'js/slick/slick.min.js' %}"></script>
+    <script src="{% static 'js/slick/slick.js' %}"></script>
+    <script src="{% static 'js/header-slick.js' %}"></script>
+    <script src="{% static 'js/chart/apex-chart/apex-chart.js' %}"></script>
+    <script src="{% static 'js/chart/apex-chart/stock-prices.js' %}"></script>
+    <script src="{% static 'js/chart/apex-chart/moment.min.js' %}"></script>
+    <script src="{% static 'js/notify/bootstrap-notify.min.js' %}"></script>
+    <script src="{% static 'js/height-equal.js' %}"></script>
+    <script src="{% static 'js/animation/wow/wow.min.js' %}"></script>
+    <script src="{% static 'js/script.js' %}"></script>
+    <script src="{% static 'js/theme-customizer/customizer.js' %}"></script>
+    {% block extra_js %}{% endblock %}
+    <script>new WOW().init();</script>
+  </body>
+</html>
